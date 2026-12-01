@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api";
 
 import React, { useState, useEffect } from "react";
 import { Calendar, Clock, CheckCircle, XCircle, Loader2, Check, X, User, Mail } from "lucide-react";
@@ -22,7 +23,7 @@ export default function LawyerRequestsPage() {
     useEffect(() => {
         if (session?.user?.email) {
             
-            fetch(`${BACKEND_URL}/dashboard-profile?email=${session.user.email}`)
+            apiFetch(`${BACKEND_URL}/dashboard-profile?email=${session.user.email}`)
                 .then((res) => res.json())
                 .then((data) => {
                    
@@ -55,7 +56,7 @@ export default function LawyerRequestsPage() {
         const fetchLawyerRequests = async () => {
             try {
                 setLoading(true);
-                const res = await fetch(`${BACKEND_URL}/lawyer-requests/${lawyerId}`);
+                const res = await apiFetch(`${BACKEND_URL}/lawyer-requests/${lawyerId}`);
                 if (res.ok) {
                     const data = await res.json();
                     setRequests(data); 
@@ -80,7 +81,7 @@ export default function LawyerRequestsPage() {
         try {
             setActionLoading(requestId);
 
-            const res = await fetch(`${BACKEND_URL}/requests/${requestId}`, {
+            const res = await apiFetch(`${BACKEND_URL}/requests/${requestId}`, {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ status: newStatus }),

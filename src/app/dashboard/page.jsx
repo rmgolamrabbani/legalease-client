@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api";
 
 import { useSession } from "@/lib/auth-client";
 import { useState, useEffect } from "react";
@@ -21,7 +22,7 @@ export default function DashboardProfile() {
     avatarUrl: "",
   });
 
-  const BACKEND_URL = "http://localhost:5000/api";
+  const BACKEND_URL = `${process.env.NEXT_PUBLIC_BACKEND_URL}/api`;
 
   useEffect(() => {
     // ১. ইনিশিয়াল স্টেট: লগইন করার সাথে সাথে সেশনের অরিজিনাল ডাটা আগে সেট হবে
@@ -42,7 +43,7 @@ export default function DashboardProfile() {
 
     // ৩. ডাটাবেজ চেক: শুধুমাত্র লয়ার বা জেনারেল ইউজারদের কাস্টম প্রোফাইল ডাটাবেজ থেকে চেক করবে
     if (email) {
-      fetch(`${BACKEND_URL}/profile?email=${email}`)
+      apiFetch(`${BACKEND_URL}/profile?email=${email}`)
         .then((res) => res.json())
         .then((data) => {
           // যদি ডাটাবেজে আপডেটেড প্রোফাইল পাওয়া যায়

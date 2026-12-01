@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api";
 
 import { useState, useEffect } from "react";
 import { Users, Briefcase, History, DollarSign, Loader2 } from "lucide-react";
@@ -9,7 +10,7 @@ export default function AnalyticsOverview() {
   const BACKEND_URL = `${process.env.NEXT_PUBLIC_BACKEND_URL}/api`;
 
   useEffect(() => {
-    fetch(`${BACKEND_URL}/admin/analytics`)
+    apiFetch(`${BACKEND_URL}/admin/analytics`)
       .then((res) => res.json())
       .then((resData) => {
         setData(resData);

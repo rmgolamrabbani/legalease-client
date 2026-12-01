@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api";
 
 import { useState, useEffect } from "react";
 import { CreditCard, Loader2 } from "lucide-react";
@@ -9,7 +10,7 @@ export default function AllTransactions() {
   const BACKEND_URL = `${process.env.NEXT_PUBLIC_BACKEND_URL}/api`;
 
   useEffect(() => {
-    fetch(`${BACKEND_URL}/admin/all-orders`)
+    apiFetch(`${BACKEND_URL}/admin/all-orders`)
       .then((res) => {
         // যদি রেসপন্স ওকে (200) না হয় বা রাউট না থাকে তবে এরর থ্রো করবে
         if (!res.ok) {

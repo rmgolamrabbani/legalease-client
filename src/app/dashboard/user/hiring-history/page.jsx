@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api";
 
 import React, { useState, useEffect, useCallback } from "react";
 import { Calendar, CreditCard, Clock, CheckCircle, XCircle, Loader2 } from "lucide-react";
@@ -23,7 +24,7 @@ export default function HiringHistoryPage() {
     const fetchHistory = useCallback(async () => {
         if (!currentUserId) return;
         try {
-            const res = await fetch(`${BACKEND_URL}/user-requests/${currentUserId}`);
+            const res = await apiFetch(`${BACKEND_URL}/user-requests/${currentUserId}`);
             if (res.ok) {
                 const data = await res.json();
                 setHistory(data);
@@ -49,7 +50,7 @@ export default function HiringHistoryPage() {
     useEffect(() => {
         const verifyPayment = async () => {
             try {
-                const res = await fetch(`${BACKEND_URL}/verify-payment`, {
+                const res = await apiFetch(`${BACKEND_URL}/verify-payment`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ sessionId }),
@@ -80,7 +81,7 @@ export default function HiringHistoryPage() {
     const handleStripePayment = async (item) => {
         try {
             setPayLoading(item._id);
-            const res = await fetch(`${BACKEND_URL}/create-checkout-session`, {
+            const res = await apiFetch(`${BACKEND_URL}/create-checkout-session`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({

@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api";
 
 import React, { useState, useEffect } from "react";
 import { useSession } from "@/lib/auth-client"; // 💡 আপনার প্রজেক্টের সেশন হুক (প্রয়োজন অনুযায়ী পাথ চেঞ্জ করতে পারেন)
@@ -32,7 +33,7 @@ export default function CommentManagementPage() {
 
             try {
                 // হায়ার হিস্ট্রির মতো ডাইনামিক currentUserId দিয়ে ডেটা লোড
-                const res = await fetch(`${BACKEND_URL}/user-reviews/${currentUserId}`);
+                const res = await apiFetch(`${BACKEND_URL}/user-reviews/${currentUserId}`);
                 if (res.ok) {
                     const data = await res.json();
                     setReviews(data);
@@ -53,7 +54,7 @@ export default function CommentManagementPage() {
     const handleDelete = async (id) => {
         if (!confirm("আপনি কি নিশ্চিতভাবে এই মন্তব্যটি ডিলিট করতে চান?")) return;
         try {
-            const res = await fetch(`${BACKEND_URL}/reviews/${id}`, { method: "DELETE" });
+            const res = await apiFetch(`${BACKEND_URL}/reviews/${id}`, { method: "DELETE" });
             if (res.ok) { 
                 setReviews(reviews.filter(r => r._id !== id));
                 toast.success("মন্তব্যটি সফলভাবে ডিলিট করা হয়েছে");
@@ -75,7 +76,7 @@ export default function CommentManagementPage() {
     const handleUpdateReview = async (e) => {
         e.preventDefault();
         try {
-            const res = await fetch(`${BACKEND_URL}/reviews/${editingReview._id}`, {
+            const res = await apiFetch(`${BACKEND_URL}/reviews/${editingReview._id}`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ comment: editComment, rating: editRating })

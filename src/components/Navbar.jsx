@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Search, ChevronDown, Menu, X, LayoutDashboard, Calendar, User, LogOut } from "lucide-react";
 // BetterAuth এর সঠিক ক্লায়েন্ট মেথড অবজেক্ট ইমপোর্ট করা হয়েছে
 import { useSession, authClient } from "@/lib/auth-client"; 
+import { clearAuthToken } from "@/lib/api";
 
 export default function Navbar() {
   const { data: session, isPending } = useSession();
@@ -26,7 +27,8 @@ export default function Navbar() {
   // লগআউট হ্যান্ডলার (BetterAuth এর সঠিক নিয়ম অনুযায়ী ফিক্সড)
   const handleSignOut = async () => {
     try {
-      await authClient.signOut(); 
+      await authClient.signOut();
+      clearAuthToken(); 
       setDesktopDropdownOpen(false);
       setMobileOpen(false);
       router.push("/auth/login"); // লগআউট হওয়ার পর লগইন পেজে রিডাইরেক্ট

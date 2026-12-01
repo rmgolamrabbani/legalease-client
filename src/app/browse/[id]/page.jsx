@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api";
 
 import React, { useState, useEffect } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -40,13 +41,12 @@ export default function LawyerDetails() {
                 setLoading(true);
 
                 // প্র্যাকটিশনার প্রোফাইল ফেচিং
-                const profileRes = await fetch(`${BACKEND_URL}/profile/${id}`);
+                const profileRes = await apiFetch(`${BACKEND_URL}/profile/${id}`);
                 let profileData = {};
                 if (profileRes.ok) {
                     profileData = await profileRes.json();
                 } else {
-                    const fallbackRes = await fetch(`${BACKEND_URL}/profile`);
-                    profileData = await fallbackRes.json();
+                    toast.error("Practitioner not found.");
                 }
 
                 setPractitioner({
@@ -63,14 +63,14 @@ export default function LawyerDetails() {
                 });
 
                 // সার্ভিস সমূহ ফেচিং
-                const servicesRes = await fetch(`${BACKEND_URL}/services?lawyerId=${id}`);
+                const servicesRes = await apiFetch(`${BACKEND_URL}/services?lawyerId=${id}`);
                 if (servicesRes.ok) {
                     const servicesData = await servicesRes.json();
                     setServices(servicesData);
                 }
 
                 // রিভিউ বা কমেন্ট সমূহ ফেচিং
-                const reviewsRes = await fetch(`${BACKEND_URL}/reviews/${id}`);
+                const reviewsRes = await apiFetch(`${BACKEND_URL}/reviews/${id}`);
                 if (reviewsRes.ok) {
                     const reviewsData = await reviewsRes.json();
                     setReviews(reviewsData);
@@ -78,7 +78,7 @@ export default function LawyerDetails() {
 
                 // ডাইনামিক আইডি দিয়ে পেমেন্ট স্ট্যাটাস চেক
                 if (currentUserId) {
-                    const checkPayRes = await fetch(`${BACKEND_URL}/check-payment-status?userId=${currentUserId}&lawyerId=${id}`);
+                    const checkPayRes = await apiFetch(`${BACKEND_URL}/check-payment-status?lawyerId=${id}`);
                     if (checkPayRes.ok) {
                         const checkPayData = await checkPayRes.json();
                         setHasPaid(checkPayData.hasPaid);
@@ -104,7 +104,7 @@ export default function LawyerDetails() {
             if (!currentUserId) return; 
             try {
                 const requestRes = await fetch(
-                    `${BACKEND_URL}/request-status?userId=${currentUserId}&lawyerId=${id}`
+                    `${BACKEND_URL}/request-status?lawyerId=${id}`
                 );
 
                 if (requestRes.ok) {
@@ -126,7 +126,7 @@ export default function LawyerDetails() {
     // ৩. Stripe থেকে সফলভাবে ফেরার পর পেমেন্ট ভেরিফাই করার মেকানিজম
     useEffect(() => {
         if (sessionId && id) {
-            fetch(`${BACKEND_URL}/verify-payment`, {
+            apiFetch(`${BACKEND_URL}/verify-payment`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ sessionId })
@@ -164,7 +164,7 @@ export default function LawyerDetails() {
                 serviceTitle: selectedService ? selectedService.title : "Standard Consultation Session"
             };
 
-            const res = await fetch(`${BACKEND_URL}/requests`, {
+            const res = await apiFetch(`${BACKEND_URL}/requests`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(payload)
@@ -202,7 +202,7 @@ export default function LawyerDetails() {
         }
 
         try {
-            const res = await fetch(`${BACKEND_URL}/reviews`, {
+            const res = await apiFetch(`${BACKEND_URL}/reviews`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({

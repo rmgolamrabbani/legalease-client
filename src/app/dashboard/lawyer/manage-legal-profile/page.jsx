@@ -3,7 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import Swal from 'sweetalert2';
-import { useSession } from "@/lib/auth-client"; 
+import { useSession } from "@/lib/auth-client";
+import { authHeaders } from "@/lib/api";
 
 export default function ManageProfile() {
 
@@ -44,7 +45,7 @@ export default function ManageProfile() {
   useEffect(() => {
     if (userEmail) {
       // প্রোফাইল ডাটা আনা
-      axios.get(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/profile?email=${userEmail}`)
+      authHeaders().then(headers => axios.get(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/profile`, { headers }))
         .then(res => {
           if (res.data) {
             setName(res.data.name || '');
@@ -112,7 +113,7 @@ export default function ManageProfile() {
     };
 
     try {
-      const res = await axios.put(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/profile`, profileData);
+      const res = await axios.put(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/profile`, profileData, { headers: await authHeaders() });
       if (res.data.success) {
         showToast('success', 'Profile updated successfully');
       } else {
@@ -139,7 +140,7 @@ export default function ManageProfile() {
         lawyerEmail: userEmail
       };
 
-      const res = await axios.post(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/services`, newService);
+      const res = await axios.post(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/services`, newService, { headers: await authHeaders() });
       if (res.data.insertedId) {
         showToast('success', 'New service deployed successfully');
         setServiceTitle('');
@@ -155,7 +156,7 @@ export default function ManageProfile() {
   // ৫. সার্ভিস ডিলিট করা
   const handleDeleteService = async (id) => {
     try {
-      const res = await axios.delete(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/services/${id}`);
+      const res = await axios.delete(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/services/${id}`, { headers: await authHeaders() });
       if (res.data.deletedCount > 0) {
         showToast('success', 'Service deleted successfully');
         fetchServices(userEmail);

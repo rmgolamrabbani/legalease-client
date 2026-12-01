@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api";
 
 import { useState, useEffect } from "react";
 import { Trash2, ShieldAlert, Loader2, Ban, CheckCircle2, Users, Scale } from "lucide-react";
@@ -13,7 +14,7 @@ export default function ManageUsers() {
   }, []);
 
   const fetchUsers = () => {
-    fetch(`${BACKEND_URL}/admin/users`)
+    apiFetch(`${BACKEND_URL}/admin/users`)
       .then((res) => res.json())
       .then((data) => {
         setUsers(data);
@@ -34,7 +35,7 @@ export default function ManageUsers() {
     if (!confirm(`Change user role to ${newRole.toUpperCase()}?`)) return;
 
     try {
-      const res = await fetch(`${BACKEND_URL}/admin/users/role/${id}`, {
+      const res = await apiFetch(`${BACKEND_URL}/admin/users/role/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ role: newRole }),
@@ -53,7 +54,7 @@ export default function ManageUsers() {
     if (!confirm(`Are you sure you want to ${actionText} this user?`)) return;
 
     try {
-      const res = await fetch(`${BACKEND_URL}/admin/users/block/${id}`, {
+      const res = await apiFetch(`${BACKEND_URL}/admin/users/block/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ isBlocked: !isBlockedNow }),
@@ -71,7 +72,7 @@ export default function ManageUsers() {
     if (!confirm("Are you sure you want to permanently delete this user?")) return;
 
     try {
-      const res = await fetch(`${BACKEND_URL}/admin/users/${id}`, { method: "DELETE" });
+      const res = await apiFetch(`${BACKEND_URL}/admin/users/${id}`, { method: "DELETE" });
       if (res.ok) {
         setUsers(users.filter((user) => user._id !== id));
       }

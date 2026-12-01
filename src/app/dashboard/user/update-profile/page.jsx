@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api";
 
 
 
@@ -48,7 +49,7 @@ export default function UpdateUserProfile() {
 
     if (email && role === "user") {
 
-      fetch(`${BACKEND_URL}/dashboard-profile?email=${email}&role=${role}`)
+      apiFetch(`${BACKEND_URL}/dashboard-profile?email=${email}&role=${role}`)
 
         .then((res) => res.json())
 
@@ -96,7 +97,7 @@ export default function UpdateUserProfile() {
 
     try {
 
-      const response = await fetch(`${BACKEND_URL}/dashboard-profile`, {
+      const response = await apiFetch(`${BACKEND_URL}/dashboard-profile`, {
 
         method: "PUT",
 
